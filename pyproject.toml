@@ -1,0 +1,14 @@
+[project]
+name = "comfyui-picrand-sync"
+description = "Automatically sync ComfyUI generation prompts into PicRand image descriptions (supports background auto-sync, SQLite WAL offline writes, and PicRand local API live push)."
+version = "1.0.0"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/wdmxkxj/ComfyUI-PicRand-Sync"
+
+[tool.comfy]
+PublisherId = "wdmxkxj"
+DisplayName = "ComfyUI-PicRand-Sync"
+Icon = ""

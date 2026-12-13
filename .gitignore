@@ -1,0 +1,15 @@
+# Local user config (contains optional PicRand API pairing token & local DB path)
+config.json
+config.json.tmp
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

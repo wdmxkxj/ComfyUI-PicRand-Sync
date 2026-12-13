@@ -1,0 +1,1 @@
+# Zero external dependencies: uses only Python stdlib (sqlite3, urllib, json) and ComfyUI built-ins (PIL, numpy, aiohttp).
