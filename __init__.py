@@ -49,6 +49,7 @@ def _register_routes() -> None:
         patch: dict[str, Any] = {}
         for key in (
             "auto_sync_enabled",
+            "sync_videos",
             "db_path",
             "prefer_api",
             "overwrite_existing_description",

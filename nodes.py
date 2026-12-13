@@ -394,21 +394,22 @@ class PicRandPromptMarker:
     @classmethod
     def INPUT_TYPES(cls) -> dict[str, Any]:
         return {
-            "required": {
+            "required": {},
+            "optional": {
                 "text": (
                     "STRING",
                     {
                         "default": "",
                         "multiline": True,
                         "forceInput": True,
-                        "tooltip": "把你想写入 PicRand 描述的提示词连到这里，后台自动同步会优先使用它",
+                        "tooltip": "把你想写入 PicRand 描述的提示词连到这里，后台自动同步会优先使用它（未连线时自动忽略，不会阻塞跑图）",
                     },
                 ),
-            }
+            },
         }
 
-    def mark_prompt(self, text: str) -> tuple[str]:
-        return (text,)
+    def mark_prompt(self, text: str = "") -> tuple[str]:
+        return (text or "",)
 
 
 NODE_CLASS_MAPPINGS = {

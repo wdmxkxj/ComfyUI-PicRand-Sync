@@ -12,6 +12,7 @@ CONFIG_PATH = os.path.join(PLUGIN_DIR, "config.json")
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "auto_sync_enabled": True,
+    "sync_videos": False,
     "db_path": "",
     "prefer_api": True,
     "api_token": "",

@@ -26,7 +26,8 @@ _sync_history: deque[dict[str, Any]] = deque(maxlen=_MAX_HISTORY_LOG)
 _hooks_installed = False
 
 _PATH_INPUT_KEYS = ("path", "output_path", "save_path", "directory", "output_dir", "folder")
-_IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff", ".gif", ".avif"}
+_IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff", ".avif"}
+_VIDEO_EXTS = {".mp4", ".mov", ".webm", ".mkv", ".avi", ".m4v", ".gif"}
 
 
 def _norm_path(path: str) -> str:
@@ -121,17 +122,20 @@ def _resolve_output_files(
     prompt_graph: dict[str, Any] | None = None,
     runtime_inputs: dict[str, dict[str, str]] | None = None,
     prompt_start_time: float | None = None,
+    sync_videos: bool = False,
 ) -> list[tuple[str, str]]:
     """Return list of (node_id, absolute_file_path) for saved output media."""
     output_dir = folder_paths.get_output_directory()
     found: list[tuple[str, str]] = []
     seen_paths: set[str] = set()
     covered_nodes: set[str] = set()
+    media_keys = ("images", "gifs", "videos") if sync_videos else ("images",)
+    allowed_exts = (_IMAGE_EXTS | _VIDEO_EXTS) if sync_videos else _IMAGE_EXTS
 
     for node_id, node_out in (outputs or {}).items():
         if not isinstance(node_out, dict):
             continue
-        for media_key in ("images", "gifs", "videos"):
+        for media_key in media_keys:
             items = node_out.get(media_key)
             if not isinstance(items, list):
                 continue
@@ -142,6 +146,9 @@ def _resolve_output_files(
                     continue
                 filename = str(item.get("filename") or "").strip()
                 if not filename:
+                    continue
+                ext = os.path.splitext(filename)[1].lower()
+                if ext and ext not in allowed_exts:
                     continue
                 subfolder = str(item.get("subfolder") or "").strip()
                 if subfolder and os.path.isabs(subfolder):
@@ -220,6 +227,7 @@ def _process_completed_prompt(
             prompt_graph=prompt_graph,
             runtime_inputs=runtime_inputs,
             prompt_start_time=prompt_start_time,
+            sync_videos=bool(cfg.get("sync_videos", False)),
         )
         if not saved_files:
             return
